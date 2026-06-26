@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRONUNCIATION</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --paper: #fbfcff;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --warm: #f59e0b;
+      --bad: #b42318;
+      --ok: #027a48;
+      --shadow: 0 12px 40px rgba(23, 32, 51, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #eef7f6 0, #f8fafc 280px),
+        var(--paper);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 28px 18px 18px;
+      border-bottom: 1px solid rgba(15, 118, 110, .16);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(25px, 3vw, 40px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .status {
+      min-width: 230px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(15, 118, 110, .18);
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, .08);
+    }
+
+    .status strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .meter {
+      height: 10px;
+      border-radius: 999px;
+      background: #e4e7ec;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+      transition: width .25s ease;
+    }
+
+    main {
+      padding: 22px 0 38px;
+    }
+
+    .student-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    label.field {
+      display: grid;
+      gap: 6px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #cfd6e4;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(15, 118, 110, .18);
+      border-color: var(--accent);
+    }
+
+    .section {
+      margin: 20px 0;
+      padding-top: 2px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .question {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 156px;
+    }
+
+    .question.missing {
+      border-color: #f79009;
+      box-shadow: 0 0 0 3px rgba(247, 144, 9, .15);
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .q-num {
+      color: var(--accent-strong);
+    }
+
+    .answer-state {
+      min-width: 64px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 15px;
+    }
+
+    .option:hover {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--accent);
+      background: #e6fffb;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    u {
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 12px 0;
+      background: linear-gradient(180deg, rgba(248,250,252,0), #f8fafc 20%, #f8fafc);
+    }
+
+    .action-left {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary {
+      color: var(--accent-strong);
+      background: #ccfbf1;
+    }
+
+    .primary {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    button:hover {
+      filter: brightness(.97);
+    }
+
+    .result {
+      display: none;
+      margin: 18px 0 0;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #b7e4d8;
+      background: #ecfdf3;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result strong {
+      color: var(--ok);
+    }
+
+    .result .warn {
+      color: var(--bad);
+      font-weight: 700;
+    }
+
+    .mail-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      margin-top: 8px;
+      border-radius: 8px;
+      padding: 9px 13px;
+      color: #fff;
+      background: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .topbar, .student-panel, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        min-width: 0;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div>
+        <h1>PRONUNCIATION</h1>
+        <p class="subtitle">Chọn đáp án đúng cho từng câu, điền thông tin học sinh rồi bấm nộp bài.</p>
+      </div>
+      <div class="status" aria-live="polite">
+        <strong id="progressText">Đã làm 0/50 câu</strong>
+        <div class="meter"><span id="progressBar"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form name="lop9-english" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quizForm">
+      <input type="hidden" name="form-name" value="lop9-english">
+      <p style="display:none"><label>Không điền ô này: <input name="bot-field"></label></p>
+      <input type="hidden" name="score" id="scoreField">
+      <input type="hidden" name="correct" id="correctField">
+      <input type="hidden" name="wrong" id="wrongField">
+      <input type="hidden" name="point" id="pointField">
+      <input type="hidden" name="answers_json" id="answersField">
+
+      <section class="student-panel" aria-label="Thông tin học sinh">
+        <label class="field">Họ và tên
+          <input type="text" name="student_name" id="studentName" autocomplete="name" required>
+        </label>
+        <label class="field">Lớp
+          <input type="text" name="student_class" id="studentClass" required>
+        </label>
+        <label class="field">Email giáo viên nhận bài
+          <input type="email" name="teacher_email" id="teacherEmail" value="Leminhhieu9899@gmail.com" readonly>
+        </label>
+      </section>
+
+      <div id="quiz"></div>
+
+      <div class="actions">
+        <div class="action-left" id="hint">Bài làm được lưu tạm trên trình duyệt trong lúc học sinh làm.</div>
+        <div>
+          <button type="button" class="secondary" id="saveBtn">Lưu file bài làm</button>
+          <button type="submit" class="primary">Nộp bài</button>
+        </div>
+      </div>
+
+      <section class="result" id="result" aria-live="polite"></section>
+    </form>
+  </main>
+
+  <script>
+    const sections = [
+      {
+        title: "Choose the word whose underlined part is pronounced differently from that of the others",
+        label: "I",
+        start: 1,
+        questions: [
+          ["A", "want<u>ed</u>", "play<u>ed</u>", "listen<u>ed</u>", "answer<u>ed</u>"],
+          ["B", "s<u>i</u>t", "l<u>i</u>ght", "c<u>i</u>ty", "sw<u>i</u>m"],
+          ["C", "wea<u>th</u>er", "br<u>oth</u>er", "<u>th</u>eater", "<u>th</u>ere"],
+          ["A", "need<u>ed</u>", "look<u>ed</u>", "help<u>ed</u>", "wash<u>ed</u>"],
+          ["A", "w<u>ea</u>ther", "t<u>ea</u>cher", "cl<u>ea</u>n", "<u>ea</u>t"],
+          ["A", "<u>th</u>ough", "<u>th</u>ought", "<u>th</u>rough", "<u>th</u>row"],
+          ["A", "invit<u>ed</u>", "work<u>ed</u>", "help<u>ed</u>", "ask<u>ed</u>"],
+          ["A", "like<u>s</u>", "play<u>s</u>", "read<u>s</u>", "see<u>s</u>"],
+          ["A", "c<u>i</u>ty", "s<u>i</u>lent", "tw<u>i</u>ce", "h<u>i</u>ghlight"],
+          ["A", "add<u>ed</u>", "stopp<u>ed</u>", "miss<u>ed</u>", "walk<u>ed</u>"],
+          ["C", "<u>wh</u>ite", "<u>wh</u>en", "<u>wh</u>ole", "<u>wh</u>ere"],
+          ["C", "l<u>ea</u>der", "t<u>ea</u>cher", "w<u>ea</u>ther", "r<u>ea</u>der"],
+          ["D", "clean<u>ed</u>", "play<u>ed</u>", "open<u>ed</u>", "want<u>ed</u>"],
+          ["C", "sound<u>s</u>", "turn<u>s</u>", "chop<u>s</u>", "fill<u>s</u>"],
+          ["C", "c<u>i</u>ty", "th<u>i</u>nk", "t<u>i</u>me", "dr<u>i</u>nk"],
+          ["D", "own<u>ed</u>", "rain<u>ed</u>", "lov<u>ed</u>", "mark<u>ed</u>"],
+          ["D", "ar<u>ou</u>nd", "f<u>ou</u>nd", "th<u>ou</u>sand", "seri<u>ou</u>s"],
+          ["A", "club<u>s</u>", "book<u>s</u>", "hat<u>s</u>", "stamp<u>s</u>"],
+          ["D", "give<u>s</u>", "leave<u>s</u>", "consumer<u>s</u>", "like<u>s</u>"],
+          ["B", "add<u>ed</u>", "arriv<u>ed</u>", "want<u>ed</u>", "need<u>ed</u>"],
+          ["C", "<u>ch</u>emistry", "s<u>ch</u>ool", "ma<u>ch</u>ine", "<u>Ch</u>ristmas"],
+          ["C", "call<u>ed</u>", "play<u>ed</u>", "stopp<u>ed</u>", "seem<u>ed</u>"],
+          ["A", "t<u>a</u>ble", "f<u>a</u>ctor", "l<u>a</u>nd", "tr<u>a</u>vel"],
+          ["D", "<u>th</u>ink", "<u>th</u>ank", "<u>th</u>irsty", "bro<u>th</u>er"],
+          ["D", "watch<u>ed</u>", "stopp<u>ed</u>", "wish<u>ed</u>", "wait<u>ed</u>"],
+          ["A", "ma<u>ch</u>ine", "<u>ch</u>urch", "wat<u>ch</u>", "tea<u>ch</u>er"],
+          ["D", "b<u>ea</u>ch", "m<u>ea</u>t", "s<u>ea</u>t", "w<u>ea</u>ther"],
+          ["D", "wish<u>es</u>", "watch<u>es</u>", "miss<u>es</u>", "mak<u>es</u>"],
+          ["B", "enjoy<u>ed</u>", "mend<u>ed</u>", "arriv<u>ed</u>", "borrow<u>ed</u>"],
+          ["C", "<u>ch</u>ild", "<u>ch</u>eese", "s<u>ch</u>ool", "<u>ch</u>urch"]
+        ]
+      },
+      {
+        title: "Choose the word whose stress pattern is different from that of the others in the same line",
+        label: "II",
+        start: 31,
+        questions: [
+          ["B", "garden", "donate", "student", "mother"],
+          ["A", "company", "pollution", "tomato", "typhoon"],
+          ["B", "people", "enjoy", "student", "speaker"],
+          ["A", "beautiful", "pollution", "mechanic", "balloon"],
+          ["C", "summer", "happy", "enjoy", "winter"],
+          ["C", "family", "holiday", "banana", "yesterday"],
+          ["C", "color", "beauty", "prefer", "lovely"],
+          ["C", "historic", "official", "electrician", "infinity"],
+          ["C", "teacher", "father", "hotel", "student"],
+          ["D", "engineer", "education", "understand", "industry"],
+          ["B", "orange", "attract", "common", "signal"],
+          ["A", "powerful", "electric", "relation", "decisive"],
+          ["B", "prefer", "village", "perform", "receive"],
+          ["C", "academic", "information", "habitable", "application"],
+          ["A", "money", "enjoy", "advise", "agree"],
+          ["B", "activity", "animal", "suggestion", "romantic"],
+          ["C", "information", "afternoon", "skibidi", "understand"],
+          ["B", "money", "repeat", "water", "student"],
+          ["D", "arrange", "begin", "include", "people"],
+          ["A", "dangerous", "delicious", "expensive", "mechanic"]
+        ]
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    const total = sections.reduce((sum, section) => sum + section.questions.length, 0);
+    const quiz = document.getElementById("quiz");
+    const form = document.getElementById("quizForm");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const result = document.getElementById("result");
+    const answersField = document.getElementById("answersField");
+    const scoreField = document.getElementById("scoreField");
+    const correctField = document.getElementById("correctField");
+    const wrongField = document.getElementById("wrongField");
+    const pointField = document.getElementById("pointField");
+    const teacherEmailValue = "Leminhhieu9899@gmail.com";
+    const storageKey = "lop9-english-quiz-v1";
+
+    function questionId(index) {
+      return `q${String(index).padStart(2, "0")}`;
+    }
+
+    function renderQuiz() {
+      let globalIndex = 1;
+      quiz.innerHTML = sections.map(section => {
+        const cards = section.questions.map(q => {
+          const id = questionId(globalIndex);
+          const currentNumber = globalIndex - section.start + 1;
+          const options = q.slice(1).map((text, optionIndex) => {
+            const value = letters[optionIndex];
+            return `<label class="option"><input type="radio" name="${id}" value="${value}" required><span><strong>${value}.</strong> ${text}</span></label>`;
+          }).join("");
+          globalIndex += 1;
+          return `<article class="question" data-q="${id}">
+            <div class="q-head"><span class="q-num">Câu ${currentNumber}</span><span class="answer-state">Chưa chọn</span></div>
+            <div class="options">${options}</div>
+          </article>`;
+        }).join("");
+        return `<section class="section">
+          <h2 class="section-title"><span class="badge">${section.label}</span><span>${section.title}</span></h2>
+          <div class="grid">${cards}</div>
+        </section>`;
+      }).join("");
+    }
+
+    function collectAnswers() {
+      const answers = {};
+      for (let i = 1; i <= total; i += 1) {
+        const id = questionId(i);
+        const checked = form.querySelector(`input[name="${id}"]:checked`);
+        answers[id] = checked ? checked.value : "";
+      }
+      return answers;
+    }
+
+    function answerKey() {
+      const key = {};
+      let index = 1;
+      sections.forEach(section => section.questions.forEach(q => {
+        key[questionId(index)] = q[0];
+        index += 1;
+      }));
+      return key;
+    }
+
+    function grade(answers) {
+      const key = answerKey();
+      let correct = 0;
+      Object.keys(key).forEach(id => {
+        if (answers[id] === key[id]) correct += 1;
+      });
+      const wrong = total - correct;
+      const point = Math.round((correct / total) * 100) / 10;
+      return { correct, wrong, total, point: point.toFixed(1), percent: Math.round((correct / total) * 100), key };
+    }
+
+    function updateProgress() {
+      const answers = collectAnswers();
+      const done = Object.values(answers).filter(Boolean).length;
+      progressText.textContent = `Đã làm ${done}/${total} câu`;
+      progressBar.style.width = `${(done / total) * 100}%`;
+      document.querySelectorAll(".question").forEach(card => {
+        const id = card.dataset.q;
+        const hasAnswer = Boolean(answers[id]);
+        card.querySelector(".answer-state").textContent = hasAnswer ? `Đã chọn ${answers[id]}` : "Chưa chọn";
+        card.classList.remove("missing");
+      });
+    }
+
+    function startFreshAttempt() {
+      localStorage.removeItem(storageKey);
+      form.reset();
+      document.getElementById("teacherEmail").value = teacherEmailValue;
+      form.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+      });
+    }
+
+    function buildSubmission() {
+      const answers = collectAnswers();
+      const scored = grade(answers);
+      return {
+        title: "PRONUNCIATION",
+        submitted_at: new Date().toISOString(),
+        student_name: document.getElementById("studentName").value.trim(),
+        student_class: document.getElementById("studentClass").value.trim(),
+        teacher_email: teacherEmailValue,
+        score: `${scored.correct}/${scored.total}`,
+        total: scored.total,
+        correct: scored.correct,
+        wrong: scored.wrong,
+        point: scored.point,
+        percent: scored.percent,
+        answers,
+        answer_key: scored.key
+      };
+    }
+
+    function downloadSubmission() {
+      const submission = buildSubmission();
+      const namePart = (submission.student_name || "hoc-sinh").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+      const blob = new Blob([JSON.stringify(submission, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `bai-lam-lop-9-${namePart}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function markMissing() {
+      let firstMissing = null;
+      for (let i = 1; i <= total; i += 1) {
+        const id = questionId(i);
+        const card = document.querySelector(`[data-q="${id}"]`);
+        const checked = form.querySelector(`input[name="${id}"]:checked`);
+        if (!checked) {
+          card.classList.add("missing");
+          firstMissing ||= card;
+        }
+      }
+      if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+      return Boolean(firstMissing);
+    }
+
+    function mailLink(submission) {
+      const subject = encodeURIComponent(`PRONUNCIATION - ${submission.student_name}`);
+      const body = encodeURIComponent(`Học sinh: ${submission.student_name}\nLớp: ${submission.student_class}\nĐúng: ${submission.correct}/${submission.total} câu\nSai: ${submission.wrong} câu\nĐiểm: ${submission.point}/10\n\nĐáp án:\n${JSON.stringify(submission.answers, null, 2)}`);
+      return `mailto:${submission.teacher_email}?subject=${subject}&body=${body}`;
+    }
+
+    function prepareHiddenFields() {
+      const submission = buildSubmission();
+      answersField.value = JSON.stringify(submission.answers);
+      scoreField.value = `${submission.score} - ${submission.point}/10`;
+      correctField.value = submission.correct;
+      wrongField.value = submission.wrong;
+      pointField.value = submission.point;
+      return submission;
+    }
+
+    renderQuiz();
+    startFreshAttempt();
+    updateProgress();
+
+    form.addEventListener("input", updateProgress);
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      prepareHiddenFields();
+      downloadSubmission();
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (markMissing()) return;
+
+      const submission = prepareHiddenFields();
+      const scored = grade(submission.answers);
+      const formData = new FormData(form);
+
+      try {
+        if (location.protocol.startsWith("http")) {
+          const response = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(formData).toString()
+          });
+          if (!response.ok) throw new Error("Submit endpoint rejected the form.");
+        }
+        localStorage.removeItem(storageKey);
+        result.className = "result show";
+        result.innerHTML = `<p><strong>Đã ghi nhận bài làm.</strong></p>
+          <p>Đúng: <strong>${scored.correct}/${scored.total}</strong> câu. Sai: <strong>${scored.wrong}</strong> câu. Điểm: <strong>${scored.point}/10</strong>.</p>
+          <p><a class="mail-action" href="${mailLink(submission)}">Gửi kết quả qua email giáo viên</a></p>
+          <p class="small">Nếu trang được đưa lên Netlify, bài nộp cũng sẽ nằm trong mục Forms của trang.</p>`;
+      } catch (error) {
+        result.className = "result show";
+        result.innerHTML = `<p class="warn">Chưa gửi được qua mạng.</p>
+          <p>Bài vẫn đã được chấm: đúng <strong>${scored.correct}/${scored.total}</strong> câu, sai <strong>${scored.wrong}</strong> câu, điểm <strong>${scored.point}/10</strong>.</p>
+          <p><a class="mail-action" href="${mailLink(submission)}">Gửi kết quả qua email giáo viên</a></p>
+          <p class="small">Hoặc bấm “Lưu file bài làm” để gửi file cho giáo viên.</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
